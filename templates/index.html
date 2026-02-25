@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaText AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Premium Animated Background -->
+    <div class="mesh-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <h1 class="gradient-text">NovaText AI</h1>
+            </div>
+            <p class="subtitle">Next-Generation Neural Text Extraction</p>
+        </header>
+
+        <!-- Main Workspace -->
+        <div class="workspace glass-panel">
+
+            <!-- Upload Module -->
+            <section class="upload-module">
+                <div id="drop-zone" class="drop-zone">
+                    <div class="border-gradient"></div>
+                    <div class="drop-zone-content">
+                        <div class="upload-icon-wrapper">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3>Upload Image</h3>
+                        <p>Drag & drop or <span class="highlight">browse</span></p>
+                        <input type="file" id="file-input" hidden accept="image/*">
+                    </div>
+
+                    <div id="preview-container" class="preview-container hidden">
+                        <img id="image-preview" src="" alt="Preview">
+                        <button id="remove-img" class="remove-btn" title="Remove Image">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls-wrapper">
+                    <div class="engine-selector">
+                        <label for="ocr-mode">AI Engine</label>
+                        <div class="select-wrapper">
+                            <select id="ocr-mode">
+                                <option value="offline">Nova Offline Core (Tesseract)</option>
+                                <option value="online">Nova Cloud API (OCR.space)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <button id="extract-btn" class="extract-btn glass-btn" disabled>
+                        <span class="btn-content">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span class="btn-text">Extract Text</span>
+                        </span>
+                        <div class="loader hidden">
+                            <div class="spinner"></div>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Module -->
+            <section id="result-section" class="result-module hidden">
+                <div class="result-header">
+                    <div class="status-badge">
+                        <span class="dot pulse"></span>
+                        Extraction Complete
+                    </div>
+                    <div class="action-dock">
+                        <button id="copy-btn" class="icon-btn" title="Copy to clipboard">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                        <button id="download-btn" class="icon-btn" title="Download TXT">
+                            <i class="fa-solid fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="editor-container">
+                    <textarea id="output-text" class="custom-scrollbar"
+                        placeholder="Neural extraction results will appear here..." readonly></textarea>
+                    <div class="editor-glow"></div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 NovaText AI. Enterprise Grade OCR.</p>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
